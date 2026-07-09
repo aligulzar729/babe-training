@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Glow Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="context">My plan, my pace. Rice, meat, and dessert are staying. 🌸</p>
+    <h1>Strong, soft, and <span class="accent">glowing.</span></h1>
+    <p class="lead">From 85 kg toward <b>55 to 60 kg</b>, without giving up a single food I love. Daily walks are my engine, short bodyweight sessions shape and strengthen me, and portions, not bans, handle the food. No equipment, no jumping, nothing the neighbours can hear.</p>
+    <div class="pledge">
+      <span class="hrt"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.4-8.9C.8 8.7 2.7 5.2 6.1 5.2c2 0 3.1 1 3.9 2.1.8-1.1 1.9-2.1 3.9-2.1 3.4 0 5.3 3.5 3.5 6.9C15 16.4 12 21 12 21z" fill="#d6336c"/></svg></span>
+      <span><b>The promise:</b> no crash diets, no cutting out rice, meat, or dessert, and no punishing workouts. Small portions, daily walks, and consistency do all the work. Kind to my body, every single week.</span>
+    </div>
+  </header>
+
+  <!-- MILESTONES -->
+  <section class="block">
+    <h2>My road to 55 to 60 💗</h2>
+    <p class="sub">From 85 kg, at a healthy half a kilo to one kilo a week. This is a 12 to 18 month journey, and every stop on the road counts as a win.</p>
+    <div class="tracker">
+      <div class="tk-row">
+        <div class="tk-cur">
+          <label for="wInput">Today I weigh</label>
+          <div class="tk-input"><input id="wInput" type="number" inputmode="decimal" step="0.1" placeholder="85"><span>kg</span><button onclick="logWeight()">Log</button></div>
+        </div>
+        <div class="tk-stat"><span class="v" id="tkLost">0.0 kg</span><span class="l">lost so far</span></div>
+        <div class="tk-stat"><span class="v" id="tkNext">4.2 kg</span><span class="l" id="tkNextL">to my first 5%</span></div>
+        <div class="tk-stat"><span class="v" id="tkStreak">0</span><span class="l">day streak</span></div>
+      </div>
+      <svg id="spark" class="spark" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+    <div class="path">
+      <div class="node now"><span class="p">Today</span><span class="w">85 kg</span><span class="lab">where the story starts</span></div>
+      <span class="arrow">&#10084;</span>
+      <div class="node"><span class="p">Lose 5%</span><span class="w">80.8 kg</span><span class="lab">clothes start fitting differently</span></div>
+      <span class="arrow">&#10084;</span>
+      <div class="node"><span class="p">Lose 10%</span><span class="w">76.5 kg</span><span class="lab">a real health shift, more energy</span></div>
+      <span class="arrow">&#10084;</span>
+      <div class="node"><span class="p">Past halfway</span><span class="w">68 kg</span><span class="lab">everything feels lighter</span></div>
+      <span class="arrow">&#10084;</span>
+      <div class="node"><span class="p">Goal zone</span><span class="w">55 to 60 kg</span><span class="lab">home 🎀</span></div>
+    </div>
+  </section>
+
+  <!-- TODAY -->
+  <section class="block">
+    <h2>Which kind of day is it? ✨</h2>
+    <p class="sub">Sculpt days are fixed, Tuesday, Thursday, and Saturday, so the weather only ever changes the walk, never the sculpting.</p>
+    <div class="modes">
+      <button class="mode on" data-mode="walk" onclick="setMode('walk')" aria-pressed="true">
+        <div class="tick"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.4-8.9C.8 8.7 2.7 5.2 6.1 5.2c2 0 3.1 1 3.9 2.1.8-1.1 1.9-2.1 3.9-2.1 3.4 0 5.3 3.5 3.5 6.9C15 16.4 12 21 12 21z" fill="#fff"/></svg></div>
+        <div class="top">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><ellipse cx="8" cy="9" rx="3" ry="4.4" fill="currentColor"/><ellipse cx="16" cy="15" rx="3" ry="4.4" fill="currentColor"/><circle cx="6" cy="3.6" r="1.1" fill="currentColor"/><circle cx="9" cy="3.2" r="1.1" fill="currentColor"/><circle cx="14" cy="9.4" r="1.1" fill="currentColor"/><circle cx="17" cy="9" r="1.1" fill="currentColor"/></svg></span>
+          <span class="ttl">Walk day</span>
+        </div>
+        <div class="desc">Mon, Wed, Fri. I did my 45 to 60 minute walk. A soft evening session: core, posture, stretch.</div>
+        <span class="chip">about 25 minutes, gentle</span>
+      </button>
+      <button class="mode" data-mode="sculpt" onclick="setMode('sculpt')" aria-pressed="false">
+        <div class="tick"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.4-8.9C.8 8.7 2.7 5.2 6.1 5.2c2 0 3.1 1 3.9 2.1.8-1.1 1.9-2.1 3.9-2.1 3.4 0 5.3 3.5 3.5 6.9C15 16.4 12 21 12 21z" fill="#fff"/></svg></div>
+        <div class="top">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.1 4.9L19 9l-4.1 3.4L16.2 18 12 15.2 7.8 18l1.3-5.6L5 9l4.9-1.1L12 3z" fill="currentColor"/></svg></span>
+          <span class="ttl">Sculpt day</span>
+        </div>
+        <div class="desc">Tue, Thu, Sat. My bodyweight strength session, whether or not I also walked. This shapes and tones.</div>
+        <span class="chip">about 40 minutes</span>
+      </button>
+      <button class="mode" data-mode="cozy" onclick="setMode('cozy')" aria-pressed="false">
+        <div class="tick"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.4-8.9C.8 8.7 2.7 5.2 6.1 5.2c2 0 3.1 1 3.9 2.1.8-1.1 1.9-2.1 3.9-2.1 3.4 0 5.3 3.5 3.5 6.9C15 16.4 12 21 12 21z" fill="#fff"/></svg></div>
+        <div class="top">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 14c0-4 2.5-8 6-8s6 4 6 8-2.5 6-6 6-6-2-6-6z" fill="currentColor"/><path d="M10 3.5c.5 1 .2 2-.5 2.8M14 3.5c.5 1 .2 2-.5 2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <span class="ttl">Cozy day</span>
+        </div>
+        <div class="desc">Rain or heat killed the walk on a non sculpt day. Cheerful indoor cardio plus core, right at home.</div>
+        <span class="chip">about 35 to 40 minutes</span>
+      </button>
+      <button class="mode" data-mode="lazy" onclick="setMode('lazy')" aria-pressed="false">
+        <div class="tick"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.4-8.9C.8 8.7 2.7 5.2 6.1 5.2c2 0 3.1 1 3.9 2.1.8-1.1 1.9-2.1 3.9-2.1 3.4 0 5.3 3.5 3.5 6.9C15 16.4 12 21 12 21z" fill="#fff"/></svg></div>
+        <div class="top">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 12a6 6 0 0 1 6-6h5a4 4 0 0 1 4 4v3H3v-1z" fill="currentColor"/><rect x="2" y="15" width="19" height="2.4" rx="1.2" fill="currentColor"/><path d="M2 17.4v3M21 17.4v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="ttl">Lazy day</span>
+        </div>
+        <div class="desc">Zero energy, staying in bed. Gentle tone and shape moves for thighs, butt, and arms, lying down.</div>
+        <span class="chip">about 30 minutes, in bed</span>
+      </button>
+    </div>
+
+    <button class="startbtn" id="startBtn" onclick="fxOpen()"></button>
+
+    <div class="sessionbar">
+      <div class="switch" role="tablist" aria-label="Switch session">
+        <button id="sw-walk" class="on" onclick="setMode('walk')">Walk day</button>
+        <button id="sw-sculpt" onclick="setMode('sculpt')">Sculpt</button>
+        <button id="sw-cozy" onclick="setMode('cozy')">Cozy day</button>
+        <button id="sw-lazy" onclick="setMode('lazy')">Lazy day</button>
+      </div>
+      <div class="prog">
+        <div class="track"><div class="fill" id="progfill"></div></div>
+        <span class="count" id="progcount">0 of 0 done</span>
+        <button class="reset" onclick="resetMode()">Reset</button>
+      </div>
+    </div>
+
+    <div class="panel show" id="walk"></div>
+    <div class="panel" id="sculpt"></div>
+    <div class="panel" id="cozy"></div>
+    <div class="panel" id="lazy"></div>
+  </section>
+
+  <!-- FOOD -->
+  <section class="block">
+    <h2>Rice, meat, and dessert stay 🍚🍰</h2>
+    <p class="sub">The plan is portions and rhythm, never bans. Around 1,500 kcal a day with protein first, and everything I love still on the plate.</p>
+    <div class="food">
+      <h4>How my plate works</h4>
+      <p>Protein comes first at every meal, because it keeps me full for hours: a <b>palm sized portion of meat</b> (or a bit more if it is lean). Then <b>one cupped hands portion of rice</b>, about 150 g cooked, enjoyed slowly, no automatic seconds. The rest of the plate is vegetables, as colourful as possible. Eating in this order, protein and veg before most of the rice, genuinely blunts hunger later in the evening.</p>
+      <div class="plates">
+        <div class="plate"><span class="em">🍖</span><div class="t">Meat, every meal</div><p>A palm sized portion. Chicken, beef, fish, anything. Protein is my best friend here: about 90 to 110 g a day total.</p></div>
+        <div class="plate"><span class="em">🍚</span><div class="t">Rice, measured not banned</div><p>One cupped hands scoop, around 150 g cooked, with lunch and dinner. Same rice, smaller bowl.</p></div>
+        <div class="plate"><span class="em">🍰</span><div class="t">Dessert, planned and guilt free</div><p>One small sweet a day, or a proper dessert two or three times a week. After a meal, savoured slowly, never instead of a meal.</p></div>
+        <div class="plate"><span class="em">🥤</span><div class="t">The quiet calories</div><p>Sugary drinks, milky sweet coffees, and juice are where weight hides. Plain water, or black coffee with meals, saves the calories for real dessert.</p></div>
+      </div>
+      <h4>The 80 20 rule</h4>
+      <p>If 80 percent of the week follows the plate, the other 20 percent, a dinner out, a celebration, a big slice of cake, changes nothing. One meal never ruins a week. The only rule after a big day is simple: the next meal is a normal one, not a punishment one.</p>
+    </div>
+  </section>
+
+  <!-- CALORIE CALCULATOR -->
+  <section class="block">
+    <h2>My daily calorie target 🔢</h2>
+    <p class="sub">Worked out just for me. Adjust my weight and how active my day is, and it updates.</p>
+    <div class="calc">
+      <div class="calc-row">
+        <div class="calc-field">
+          <label for="cWeight">My weight (kg)</label>
+          <input id="cWeight" type="number" inputmode="decimal" step="0.1" value="85" oninput="calcUpdate()">
+        </div>
+        <div class="calc-field">
+          <label>How active is my day?</label>
+          <div class="seg" id="cAct">
+            <button data-a="1.2" class="on" onclick="setAct(this,1.2)">Mostly sitting</button>
+            <button data-a="1.375" onclick="setAct(this,1.375)">Light, walks</button>
+            <button data-a="1.55" onclick="setAct(this,1.55)">Active</button>
+          </div>
+        </div>
+        <div class="calc-field">
+          <label>How fast to lose?</label>
+          <div class="seg" id="cRate">
+            <button data-r="0.5" onclick="setRate(this,0.5)">Gentle</button>
+            <button data-r="0.75" class="on" onclick="setRate(this,0.75)">Steady</button>
+            <button data-r="1" onclick="setRate(this,1)">Focused</button>
+          </div>
+        </div>
+      </div>
+      <div class="calc-out">
+        <div class="cout"><div class="cv" id="oMaint">0</div><div class="cl">kcal to maintain</div><div class="cs">what my body burns now</div></div>
+        <div class="cout hero-out"><div class="cv" id="oTarget">0</div><div class="cl">my daily target</div><div class="cs" id="oRate">to lose weight steadily</div></div>
+      </div>
+      <div class="macro">
+        <div class="mac"><div class="mv" id="mProt">0 g</div><div class="ml">protein a day</div></div>
+        <div class="mac"><div class="mv" id="mCarb">0 g</div><div class="ml">carbs (rice friendly)</div></div>
+        <div class="mac"><div class="mv" id="mFat">0 g</div><div class="ml">healthy fats</div></div>
+      </div>
+      <p class="calc-note" id="calcNote"></p>
+    </div>
+  </section>
+
+  <!-- FILIPINO MEALS -->
+  <section class="block">
+    <h2>Easy Cebuano meals, portioned 🇵🇭</h2>
+    <p class="sub">Everyday sud-an from home, cheap and quick, with the portion size and calories that fit the plan. Rice included, just measured: one rice scoop below means about 150 g cooked, roughly one cupped hand, around 200 kcal.</p>
+    <div id="meals"></div>
+    <div class="daybox">
+      <h4>A full example day, about 1,450 kcal 💗</h4>
+      <div class="dayline"><span class="dk">Pamahaw, fried egg with 1 rice and coffee</span><span class="dv">~310</span></div>
+      <div class="dayline"><span class="dk">Lunch, sinugbang isda with 1 rice and grilled talong</span><span class="dv">~380</span></div>
+      <div class="dayline"><span class="dk">Merienda, nilagang mais and a banana</span><span class="dv">~220</span></div>
+      <div class="dayline"><span class="dk">Dinner, utan Bisaya with grilled fish and 1 rice</span><span class="dv">~360</span></div>
+      <div class="dayline"><span class="dk">Dessert, 2 small slices of leche flan</span><span class="dv">~150</span></div>
+      <div class="daytot"><span>Total</span><span style="color:var(--pink-deep)">~1,420 kcal</span></div>
+    </div>
+  </section>
+
+  <!-- PROGRESSION -->
+  <section class="block">
+    <h2>How it gets harder, no equipment needed 💪</h2>
+    <p class="sub">My body is the weight. When a move gets easy, one small upgrade keeps it working.</p>
+    <div class="food">
+      <h4>The upgrade ladder</h4>
+      <p>Once I can finish every set at the top of the rep range, feeling strong two sessions in a row, I take one step up: <b>add 2 reps</b>, or <b>slow each rep down</b> to three counts on the way down, or <b>add one round</b>. Push ups have their own ladder: <b>wall, then kitchen counter, then knees, then full</b>. Squats go <b>chair assisted, then free, then with a 2 second pause at the bottom</b>. Lunges start holding a wall, then hands free, then with the back knee kissing the floor.</p>
+      <h4>What normal progress looks like</h4>
+      <p>In the first month the wins are quiet: sessions stop feeling scary, sleep improves, walks get faster on their own. By month three, push ups usually move from wall to knees, planks double, and the scale is around 4 to 6 kg down. The scale also loves to freeze for a week or two while my body reshapes anyway, so measurements and how clothes fit count just as much as the number.</p>
+      <h4>When a week goes sideways</h4>
+      <p>Missed sessions, a holiday, a hard week at work: nothing is lost. The plan has no streak to break, only a rhythm to return to. I just pick the next day on the schedule and continue, no make up sessions, no double punishment workouts.</p>
+    </div>
+  </section>
+
+  <!-- WEEK -->
+  <section class="block">
+    <h2>A week I can actually keep 🗓️</h2>
+    <p class="sub">Six gentle days. Pink is a walk day, purple is a sculpt day.</p>
+    <div class="week" id="week"></div>
+    <div class="rule" id="weekrule"></div>
+  </section>
+
+  <!-- APPS -->
+  <section class="block">
+    <h2>Free apps that help 📱</h2>
+    <p class="sub">All free or free tier, on any phone.</p>
+    <div class="cols" id="apps"></div>
+  </section>
+
+  <!-- SAFETY -->
+  <section class="block">
+    <h2>Kind to my body, always 🎀</h2>
+    <div class="safety" id="safety"></div>
+  </section>
+
+  <p class="foot" id="foot"></p>
+
+</div>
+
+<!-- GUIDED PLAYER -->
+<div class="focus" id="focus" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Guided session">
+  <div class="focus-top">
+    <button class="fx-prev" id="fxPrev" onclick="fxGo(-1)" aria-label="Previous exercise">&lsaquo; Back</button>
+    <div class="fx-step" id="fxStep">1 / 1</div>
+    <button class="fx-exit" onclick="fxClose()" aria-label="Exit guided session">&#10005;</button>
+  </div>
+  <div class="fx-bar"><div class="fx-fill" id="fxFill"></div></div>
+  <div id="fxMain">
+    <div class="focus-body">
+      <div class="fx-art" id="fxArt"></div>
+      <div class="fx-name" id="fxName"></div>
+      <div class="fx-meta" id="fxMeta"></div>
+      <div class="fx-cue" id="fxCue"></div>
+    </div>
+    <div class="focus-actions">
+      <a class="fx-watch" id="fxWatch" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg> Watch now</a>
+      <button class="fx-done" onclick="fxMarkDone()"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.4-8.9C.8 8.7 2.7 5.2 6.1 5.2c2 0 3.1 1 3.9 2.1.8-1.1 1.9-2.1 3.9-2.1 3.4 0 5.3 3.5 3.5 6.9C15 16.4 12 21 12 21z" fill="#fff"/></svg> Done</button>
+    </div>
+  </div>
+  <div class="fx-end" id="fxEnd" style="display:none">
+    <div class="fx-end-check"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.4-8.9C.8 8.7 2.7 5.2 6.1 5.2c2 0 3.1 1 3.9 2.1.8-1.1 1.9-2.1 3.9-2.1 3.4 0 5.3 3.5 3.5 6.9C15 16.4 12 21 12 21z" fill="#fff"/></svg></div>
+    <div class="fx-end-title">Session complete 🎉</div>
+    <div class="fx-end-sub" id="fxEndSub">All moves finished. So proud.</div>
+    <button class="fx-done" onclick="fxClose()">Back to my plan</button>
+  </div>
+  <div class="fx-rest" id="fxRest" style="display:none">
+    <div class="fx-rest-label">Rest, breathe 💗</div>
+    <div class="fx-rest-count" id="fxRestCount">45</div>
+    <div class="fx-rest-next" id="fxRestNext"></div>
+    <button class="fx-restskip" onclick="skipRest()">Skip rest</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
