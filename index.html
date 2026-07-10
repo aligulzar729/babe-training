@@ -55,7 +55,7 @@
   <!-- TODAY -->
   <section class="block">
     <h2>Which kind of day is it? ✨</h2>
-    <p class="sub">Sculpt days are fixed, Tuesday, Thursday, and Saturday, so the weather only ever changes the walk, never the sculpting.</p>
+    <p class="sub">My bike commute and 10k work steps are my daily baseline, already burning 300 to 400 kcal before any of this. Sculpt days are fixed, Tuesday, Thursday, and Saturday. Pick Bike day when I cycled, Walk day when I walked to or from work.</p>
     <div class="modes">
       <button class="mode on" data-mode="walk" onclick="setMode('walk')" aria-pressed="true">
         <div class="tick"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.4-8.9C.8 8.7 2.7 5.2 6.1 5.2c2 0 3.1 1 3.9 2.1.8-1.1 1.9-2.1 3.9-2.1 3.4 0 5.3 3.5 3.5 6.9C15 16.4 12 21 12 21z" fill="#fff"/></svg></div>
@@ -93,6 +93,15 @@
         <div class="desc">Zero energy, staying in bed. Gentle tone and shape moves for thighs, butt, and arms, lying down.</div>
         <span class="chip">about 30 minutes, in bed</span>
       </button>
+      <button class="mode" data-mode="bike" onclick="setMode('bike')" aria-pressed="false">
+        <div class="tick"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.4-8.9C.8 8.7 2.7 5.2 6.1 5.2c2 0 3.1 1 3.9 2.1.8-1.1 1.9-2.1 3.9-2.1 3.4 0 5.3 3.5 3.5 6.9C15 16.4 12 21 12 21z" fill="#fff"/></svg></div>
+        <div class="top">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="17" r="3.4" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M6 17l4-6h5l3 6M10 11l1.5-3H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="6.5" r="1.4" fill="currentColor"/></svg></span>
+          <span class="ttl">Bike day</span>
+        </div>
+        <div class="desc">I biked to work and back, my legs are done. A short session to undo the ride and hit what cycling skips.</div>
+        <span class="chip">about 25 minutes</span>
+      </button>
     </div>
 
     <button class="startbtn" id="startBtn" onclick="fxOpen()"></button>
@@ -103,6 +112,7 @@
         <button id="sw-sculpt" onclick="setMode('sculpt')">Sculpt</button>
         <button id="sw-cozy" onclick="setMode('cozy')">Cozy day</button>
         <button id="sw-lazy" onclick="setMode('lazy')">Lazy day</button>
+        <button id="sw-bike" onclick="setMode('bike')">Bike day</button>
       </div>
       <div class="prog">
         <div class="track"><div class="fill" id="progfill"></div></div>
@@ -115,6 +125,7 @@
     <div class="panel" id="sculpt"></div>
     <div class="panel" id="cozy"></div>
     <div class="panel" id="lazy"></div>
+    <div class="panel" id="bike"></div>
   </section>
 
   <!-- FOOD -->
@@ -148,8 +159,8 @@
         <div class="calc-field">
           <label>How active is my day?</label>
           <div class="seg" id="cAct">
-            <button data-a="1.2" class="on" onclick="setAct(this,1.2)">Mostly sitting</button>
-            <button data-a="1.375" onclick="setAct(this,1.375)">Light, walks</button>
+            <button data-a="1.2" onclick="setAct(this,1.2)">Mostly sitting</button>
+            <button data-a="1.375" class="on" onclick="setAct(this,1.375)">Light, walks</button>
             <button data-a="1.55" onclick="setAct(this,1.55)">Active</button>
           </div>
         </div>

@@ -12,9 +12,9 @@ function saveStore(s){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(s)); 
 var store = loadStore();
 function today(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
 function yesterday(){ var d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
-function ensureToday(){ var t=today(); if(!store.done || store.done.date!==t){ store.done={date:t, walk:{}, sculpt:{}, cozy:{}, lazy:{}}; saveStore(store); } }
+function ensureToday(){ var t=today(); if(!store.done || store.done.date!==t){ store.done={date:t, walk:{}, sculpt:{}, cozy:{}, lazy:{}, bike:{}}; saveStore(store); } }
 function persistDone(mode,id,on){ ensureToday(); if(!store.done[mode]) store.done[mode]={}; if(on) store.done[mode][id]=1; else delete store.done[mode][id]; saveStore(store); }
-function restoreAll(){ ensureToday(); ['walk','sculpt','cozy','lazy'].forEach(function(m){ var map=store.done[m]||{}; Object.keys(map).forEach(function(id){ var c=document.getElementById(id); if(c){ c.classList.add('is-done'); var b=c.querySelector('.done'); if(b) b.setAttribute('aria-pressed','true'); } }); }); }
+function restoreAll(){ ensureToday(); ['walk','sculpt','cozy','lazy','bike'].forEach(function(m){ var map=store.done[m]||{}; Object.keys(map).forEach(function(id){ var c=document.getElementById(id); if(c){ c.classList.add('is-done'); var b=c.querySelector('.done'); if(b) b.setAttribute('aria-pressed','true'); } }); }); }
 function markSessionComplete(){ store.stats=store.stats||{last:'',streak:0,total:0,doneDates:{}}; var t=today(); if(store.stats.doneDates[t]){ renderProgress(); return; } store.stats.doneDates[t]=1; store.stats.total=(store.stats.total||0)+1; store.stats.streak=(store.stats.last===yesterday())?(store.stats.streak||0)+1:1; store.stats.last=t; saveStore(store); renderProgress(); }
 
 /* ---------- weight tracker ---------- */
@@ -125,7 +125,10 @@ var KF = {
     b:{head:[40,26],sh:[46,34],hip:[58,52],elbowL:[42,44],handL:[38,38],elbowR:[52,44],handR:[48,38],footL:[58,84],footR:[62,84]}},
   lyingmarch:{ground:76, head:{j:'head',r:6}, bones:[['sh','hip'],['hip','kneeL'],['kneeL','footL'],['hip','kneeR'],['kneeR','footR'],['sh','hand']],
     a:{head:[20,64],sh:[27,66],hip:[52,66],kneeL:[58,50],footL:[56,62],kneeR:[62,64],footR:[74,64],hand:[18,66]},
-    b:{head:[20,64],sh:[27,66],hip:[52,66],kneeL:[62,64],footL:[74,64],kneeR:[58,50],footR:[56,62],hand:[18,66]}}
+    b:{head:[20,64],sh:[27,66],hip:[52,66],kneeL:[62,64],footL:[74,64],kneeR:[58,50],footR:[56,62],hand:[18,66]}},
+  bike:{ground:84, head:{j:'head',r:6.5}, bones:[['sh','hip'],['sh','hand'],['hip','kneeL'],['kneeL','footL'],['hip','kneeR'],['kneeR','footR']],
+    a:{head:[36,24],sh:[42,32],hip:[54,52],hand:[30,40],kneeL:[46,54],footL:[42,66],kneeR:[62,58],footR:[70,50]},
+    b:{head:[36,24],sh:[42,32],hip:[54,52],hand:[30,40],kneeL:[62,58],footL:[70,50],kneeR:[46,54],footR:[42,66]}}
 };
 
 /* ---------- animation engine ---------- */
@@ -272,6 +275,31 @@ var DATA = {
         {name:'Knees to Chest', key:'child', gear:'Just my bed', reps:'hold 40 sec', rest:'', cue:'Hug both knees in, rock gently side to side. Lovely for the lower back before sleep.', ch:'search', q:'knees to chest stretch lower back'}
       ]}
     ]
+  },
+  bike: {
+    follow: { lbl:'Rather follow a short one? These pair well after cycling:', btns:[
+      {label:'Post ride stretch, Yoga With Adriene', q:'Yoga With Adriene yoga for cyclists post ride stretch'},
+      {label:'10 min glutes, MadFit', q:'MadFit 10 min glutes booty workout no equipment'}
+    ]},
+    sections: [
+      { title:'Already done a lot today 💗', mins:'10 sec', note:'A little reminder before I start.', items:[
+        {name:'My commute counts', key:'bike', gear:'My bike', reps:'the mindset', rest:'', cue:'My 40 minute round trip by bike plus 10k steps at work is real cardio, already burning 300 to 400 kcal before this. So today is short: open the hips the ride tightened, and wake the glutes and core the bike misses.', ch:'search', q:'does cycling to work count as exercise'}
+      ]},
+      { title:'Undo the ride', mins:'about 8 minutes', note:'Cycling tightens the hips and rounds the back. This gently reverses it.', items:[
+        {name:'Cat and Cow', key:'catcow', gear:'Carpet or mat', reps:'10 slow reps', rest:'', cue:'Open the mid back that curved over the handlebars.', ch:'search', q:'cat cow stretch how to'},
+        {name:'Kneeling Hip Flexor Stretch', key:'hipflex', gear:'Carpet or mat', reps:'40 sec each side', rest:'', cue:'The most important one after cycling. Hips get tight from pedalling, this melts it.', ch:'search', q:'kneeling hip flexor stretch how to'},
+        {name:'Glute Bridge', key:'bridge', gear:'Carpet or mat', reps:'2 x 15', rest:'30 sec', cue:'Cycling works the front of the legs but skips the glutes. Wake them up and squeeze.', ch:'search', q:'glute bridge how to beginner'}
+      ]},
+      { title:'Quick shape and core', mins:'about 12 minutes', note:'Short, since my legs already did the work getting home. The glutes and core the bike ignores.', items:[
+        {name:'Donkey Kicks', key:'donkeykick', gear:'Carpet or mat', reps:'2 x 15 each side', rest:'25 sec', cue:'Lift and shape the butt, the muscle cycling underuses.', ch:'search', q:'donkey kicks exercise how to'},
+        {name:'Clamshells', key:'clamshell', gear:'Carpet or mat', reps:'2 x 15 each side', rest:'25 sec', cue:'Side glutes, which keep the knees happy on the bike too.', ch:'search', q:'clamshell exercise how to'},
+        {name:'Wall or Knee Push Up', key:'pushup', gear:'Wall, then mat', reps:'2 x 8', rest:'40 sec', cue:'A little upper body, since the commute is all legs. Wall or knees, my choice.', ch:'search', q:'wall push up knee push up progression beginner'},
+        {name:'Forearm Plank', key:'plank', gear:'Carpet or mat', reps:'2 x 20 to 30 sec', rest:'40 sec', cue:'Core the bike skips. Straight line, ribs down.', ch:'search', q:'how to plank correctly beginner'}
+      ]},
+      { title:'Wind down', mins:'about 3 minutes', note:'Soft finish.', items:[
+        {name:"Child's Pose", key:'child', gear:'Carpet or mat', reps:'hold 60 sec', rest:'', cue:'Fold forward and breathe. Legs earned this rest.', ch:'search', q:'childs pose yoga how to'}
+      ]}
+    ]
   }
 };
 
@@ -306,7 +334,7 @@ function renderMode(mode){
   });
   document.getElementById(mode).innerHTML = html;
 }
-renderMode('walk'); renderMode('sculpt'); renderMode('cozy'); renderMode('lazy');
+renderMode('walk'); renderMode('sculpt'); renderMode('cozy'); renderMode('lazy'); renderMode('bike');
 restoreAll(); renderProgress();
 
 /* ---------- interactivity ---------- */
@@ -339,14 +367,15 @@ var MODE_META = {
   walk:  {accent:'var(--pink)',   time:'about 25 min'},
   sculpt:{accent:'var(--purple)', time:'about 40 min'},
   cozy:  {accent:'var(--peach)',  time:'about 35 to 40 min'},
-  lazy:  {accent:'var(--pink)',   time:'about 30 min in bed'}
+  lazy:  {accent:'var(--pink)',   time:'about 30 min in bed'},
+  bike:  {accent:'var(--teal)',   time:'about 25 min'}
 };
 function setMode(mode){
   current = mode;
   document.querySelectorAll('.mode').forEach(function(b){
     var on = b.dataset.mode===mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false');
   });
-  ['walk','sculpt','cozy','lazy'].forEach(function(m){
+  ['walk','sculpt','cozy','lazy','bike'].forEach(function(m){
     document.getElementById('sw-'+m).classList.toggle('on', mode===m);
     document.getElementById(m).classList.toggle('show', mode===m);
   });
@@ -359,11 +388,11 @@ function setMode(mode){
 
 /* ---------- week ---------- */
 var WEEK = [
-  {d:'Mon', t:'Walk', k:'walk', s:'45 to 60 min walk plus soft core (25 min)'},
-  {d:'Tue', t:'Sculpt', k:'sculpt', s:'Bodyweight sculpt, about 40 min'},
-  {d:'Wed', t:'Walk', k:'walk', s:'45 to 60 min walk plus soft core (25 min)'},
-  {d:'Thu', t:'Sculpt', k:'sculpt', s:'Bodyweight sculpt, about 40 min'},
-  {d:'Fri', t:'Walk', k:'walk', s:'45 to 60 min walk plus soft core (25 min)'},
+  {d:'Mon', t:'Bike or Walk', k:'walk', s:'Commute + 10k steps, then Bike or Walk day session'},
+  {d:'Tue', t:'Sculpt', k:'sculpt', s:'Commute + 10k steps, then sculpt, about 40 min'},
+  {d:'Wed', t:'Bike or Walk', k:'walk', s:'Commute + 10k steps, then Bike or Walk day session'},
+  {d:'Thu', t:'Sculpt', k:'sculpt', s:'Commute + 10k steps, then sculpt, about 40 min'},
+  {d:'Fri', t:'Bike or Walk', k:'walk', s:'Commute + 10k steps, then Bike or Walk day session'},
   {d:'Sat', t:'Sculpt', k:'sculpt', s:'Sculpt, or a long lovely walk instead'},
   {d:'Sun', t:'Rest', k:'rest', s:'Full rest, or a gentle stroll and stretch'}
 ];
@@ -371,7 +400,7 @@ document.getElementById('week').innerHTML = WEEK.map(function(w){
   return '<div class="day k-'+w.k+'"><div class="dn">'+w.d+'</div><span class="ty"><i class="dot"></i>'+w.t+'</span><div class="ds">'+w.s+'</div></div>';
 }).join('');
 document.getElementById('weekrule').innerHTML =
-  '<b>How the days work.</b> Sculpt days are fixed, Tuesday, Thursday, and Saturday, in any weather, which keeps a rest day between strength sessions. Weather only ever changes the walk: if rain or heat cancels it, the Cozy day session replaces it. And on low energy days, especially period week, swapping any session for a gentle walk and stretch still absolutely counts.';
+  '<b>How the days work.</b> My bike commute and 10k work steps happen every workday, that is my cardio base. On top of it: <b>Bike day</b> after I cycle (a short session that undoes the ride), <b>Walk day</b> when I walk to or from work instead, and <b>Sculpt days</b> fixed on Tue, Thu, Sat for shaping. If I am wiped out, it is a Lazy or Cozy day, and on rough days, especially period week, just the commute and a stretch still fully counts.';
 
 /* ---------- apps ---------- */
 var APPS = [
@@ -450,7 +479,7 @@ function fxOpen(){
   clearInterval(restTimer); restTimer=null;
   document.getElementById('fxRest').style.display='none';
   var f=document.getElementById('focus');
-  var AC={walk:['--pink','--pink-deep','--pink-tint'],sculpt:['--purple','--purple-deep','--purple-tint'],cozy:['--peach','--peach-deep','--peach-tint'],lazy:['--pink','--pink-deep','--pink-tint']}[current];
+  var AC={walk:['--pink','--pink-deep','--pink-tint'],sculpt:['--purple','--purple-deep','--purple-tint'],cozy:['--peach','--peach-deep','--peach-tint'],lazy:['--pink','--pink-deep','--pink-tint'],bike:['--teal','--teal-deep','--teal-tint']}[current];
   f.style.setProperty('--accent','var('+AC[0]+')');
   f.style.setProperty('--accent-deep','var('+AC[1]+')');
   f.style.setProperty('--accent-tint','var('+AC[2]+')');
@@ -494,7 +523,7 @@ document.addEventListener('keydown', function(ev){
 });
 
 /* ---------- calorie calculator (female, 26 yr, 158 cm, Mifflin-St Jeor) ---------- */
-var calcAct=1.2, calcRate=0.75;
+var calcAct=1.375, calcRate=0.75;
 function setAct(btn,v){ calcAct=v; document.querySelectorAll('#cAct button').forEach(function(b){b.classList.toggle('on', b===btn);}); calcUpdate(); }
 function setRate(btn,v){ calcRate=v; document.querySelectorAll('#cRate button').forEach(function(b){b.classList.toggle('on', b===btn);}); calcUpdate(); }
 function calcUpdate(){
@@ -514,7 +543,7 @@ function calcUpdate(){
   document.getElementById('mProt').textContent = prot+' g';
   document.getElementById('mCarb').textContent = carb+' g';
   document.getElementById('mFat').textContent = fat+' g';
-  document.getElementById('calcNote').innerHTML = 'This is an estimate for a 26 year old woman at 158 cm. As I get lighter the target drifts down a little, so I recheck it every 5 kg. Carbs stay generous on purpose, that is my rice budget. Hitting the <b>protein</b> number matters most, it is what keeps me full and keeps the weight coming off as fat, not muscle.';
+  document.getElementById('calcNote').innerHTML = 'This is an estimate for a 26 year old woman at 158 cm. My bike commute and 10k daily steps are already in the <b>Light, walks</b> activity setting, so I do not add them again. As I get lighter the target drifts down a little, so I recheck it every 5 kg. Carbs stay generous, that is my rice budget, and hitting the <b>protein</b> number matters most.';
 }
 
 /* ---------- Filipino everyday meals ---------- */
